@@ -119,6 +119,8 @@ function parseAuthenticatedUser(value: unknown): AuthenticatedUser {
   };
 }
 
+// todays comment wejfhek
+
 async function authRequest(path: string, options: RequestInit = {}): Promise<unknown> {
   let response: Response;
   try {
