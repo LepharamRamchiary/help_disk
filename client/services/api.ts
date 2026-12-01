@@ -119,7 +119,7 @@ function parseAuthenticatedUser(value: unknown): AuthenticatedUser {
   };
 }
 
-// 30/01/2026
+// back to room from home
 
 async function authRequest(path: string, options: RequestInit = {}): Promise<unknown> {
   let response: Response;
