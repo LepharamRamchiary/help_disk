@@ -119,6 +119,7 @@ function parseAuthenticatedUser(value: unknown): AuthenticatedUser {
   };
 }
 
+// authRequest is a helper function to make authenticated requests to the auth service.
 async function authRequest(path: string, options: RequestInit = {}): Promise<unknown> {
   let response: Response;
   try {
@@ -160,6 +161,7 @@ async function authRequest(path: string, options: RequestInit = {}): Promise<unk
   return body.data;
 }
 
+// parseAuthSession is a helper function to validate and parse the auth session response.
 function parseAuthSession(value: unknown): AuthSession {
   if (!isRecord(value)) {
     throw new AuthApiError('The auth service returned an invalid session.', 502);
@@ -253,6 +255,7 @@ function parseSupportAttachment(
   };
 }
 
+// parseSupportAttachments is a helper function to validate and parse an array of support attachments.
 function parseSupportAttachments(
   value: unknown,
   ticketNumber: string
