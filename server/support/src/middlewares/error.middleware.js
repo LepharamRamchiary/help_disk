@@ -1,9 +1,11 @@
 import { ApiError } from "../utils/ApiError.js";
 
+// Handle 404 Not Found errors
 const notFoundHandler = (req, res, next) => {
   next(new ApiError(404, "Route not found"));
 };
 
+// Error handling middleware
 const errorHandler = (err, req, res, next) => {
   if (res.headersSent) {
     return next(err);

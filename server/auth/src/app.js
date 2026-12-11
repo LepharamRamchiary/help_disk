@@ -18,6 +18,7 @@ const allowedOrigins = new Set(
     .filter(Boolean),
 );
 
+// CORS configuration
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -31,13 +32,17 @@ app.use(
   })
 );
 
+// Body parsing middleware
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
+// Import routes
 import authRoutes from "./routes/auth.routes.js";
 
+// Global rate limiter for all requests
 app.use(globalLimiter);
 
+// Mount the auth routes
 app.use("/auth", authRoutes);
 
 // Health check

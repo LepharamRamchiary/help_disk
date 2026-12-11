@@ -5,6 +5,7 @@ const createHandler = (message) => (req, res, next) => {
   next(new ApiError(429, message));
 };
 
+// Rate limiter for authentication routes
 const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 50,

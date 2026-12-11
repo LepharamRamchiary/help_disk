@@ -5,6 +5,7 @@ const createHandler = (message) => (req, res, next) => {
   next(new ApiError(429, message));
 };
 
+// Global rate limiter for all requests
 const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 50,
@@ -14,6 +15,7 @@ const globalLimiter = rateLimit({
   handler: createHandler("Too many requests, please try again after 15 minutes"),
 });
 
+// Rate limiter for authentication routes
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -24,6 +26,7 @@ const authLimiter = rateLimit({
   ),
 });
 
+// Rate limiter for password reset requests
 const passwordResetLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,

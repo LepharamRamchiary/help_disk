@@ -7,6 +7,7 @@ const getMongoUri = () => {
   return baseUri.endsWith("/") ? `${baseUri}${DB_NAME}` : `${baseUri}/${DB_NAME}`;
 };
 
+// Connect to MongoDB
 const connectDB = async () => {
   try {
     const connectionInstance = await mongoose.connect(getMongoUri());
