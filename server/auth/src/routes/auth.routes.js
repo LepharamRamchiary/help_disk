@@ -19,13 +19,14 @@ const router = Router();
 // google auth route
 router.route("/google").post(authLimiter, googleAuth);
 
-
+// public routes
 router.route("/register").post(authLimiter, register);
 router.route("/login").post(authLimiter, login);
 
 router.route("/forgot-password").post(passwordResetLimiter, forgotPassword);
 router.route("/reset-password").post(passwordResetLimiter, resetPassword);
 
+// protected routes
 router.route("/users").post(authenticate, addUser);
 router.route("/users").get(authenticate, getAllUsers);
 router.route("/users/:id").delete(authenticate, requireAdmin, deleteUser);

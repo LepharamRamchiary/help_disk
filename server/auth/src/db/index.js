@@ -4,6 +4,7 @@ import "dotenv/config";
 
 let pool;
 
+// Create a MySQL connection pool
 const connectDB = async () => {
   try {
     pool = mysql.createPool({

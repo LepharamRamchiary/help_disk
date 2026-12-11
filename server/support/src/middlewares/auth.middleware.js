@@ -6,6 +6,7 @@ const ID_REGEX = /^[1-9]\d*$/;
 const BASE64URL_REGEX = /^[A-Za-z0-9_-]+$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Authenticate the user based on the JWT token in the request
 const authenticate = (req, res, next) => {
   const token = getAuthToken(req);
 
@@ -75,6 +76,7 @@ const authenticate = (req, res, next) => {
   return next();
 };
 
+// Require the user to have a "PLATFORM_ADMIN" role
 const requirePlatformAdmin = (req, res, next) => {
   if (req.authenticatedUser?.role !== "PLATFORM_ADMIN") {
     return next(new ApiError(403, "Administrator access is required"));
@@ -82,6 +84,7 @@ const requirePlatformAdmin = (req, res, next) => {
   return next();
 };
 
+// Require the user to have a "CUSTOMER" role
 const requireCustomer = (req, res, next) => {
   if (req.authenticatedUser?.role !== "CUSTOMER") {
     return next(new ApiError(403, "Customer access is required"));

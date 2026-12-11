@@ -13,6 +13,7 @@ if (
   );
 }
 
+// Connect to the database and start the server
 connectDB()
   .then(() => {
     app.listen(PORT, () => {

@@ -79,6 +79,7 @@ const makeStorageKey = (mimeType) => {
   return `${randomBytes(16).toString("hex")}${extension}`;
 };
 
+// Validate that an attachment with a data URL has valid file data and return its contents
 const validateDataUrlAttachment = (attachment) => {
   const mimeType =
     typeof attachment.mimeType === "string" ? attachment.mimeType : "";
@@ -106,6 +107,7 @@ const validateDataUrlAttachment = (attachment) => {
   return { mimeType, contents };
 };
 
+// Save legacy attachments that have data URLs instead of storage keys
 const saveLegacyAttachments = async (ticket) => {
   const attachments = [
     ...(ticket.attachments || []),
@@ -138,6 +140,7 @@ const saveLegacyAttachments = async (ticket) => {
   }
 };
 
+// Multer storage configuration
 const storage = multer.diskStorage({
   destination: (req, file, callback) => {
     mkdir(UPLOAD_DIRECTORY, { recursive: true })
@@ -153,6 +156,7 @@ const storage = multer.diskStorage({
   },
 });
 
+// Multer upload configuration with file size and count limits
 const multerUpload = multer({
   storage,
   limits: {
@@ -168,6 +172,7 @@ const multerUpload = multer({
   },
 });
 
+// Middleware to validate uploaded files for attachments
 const validateUploadedFiles = async (files) => {
   let batchSize = 0;
   for (const file of files) {
@@ -185,6 +190,7 @@ const validateUploadedFiles = async (files) => {
   }
 };
 
+// Middleware to handle file uploads for attachments
 const receiveAttachments = (req, res, next) => {
   multerUpload.array("attachments", MAX_FILE_COUNT)(req, res, (error) => {
     if (error) {
@@ -210,6 +216,7 @@ const receiveAttachments = (req, res, next) => {
   });
 };
 
+// Cleanup uploaded files if the request fails (status code >= 400)
 const cleanupFailedUploads = (req, res, next) => {
   res.once("finish", () => {
     if (res.statusCode < 400) {
