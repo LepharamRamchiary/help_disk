@@ -9,6 +9,7 @@ if (!Number.isInteger(PORT) || PORT <= 0) {
   throw new Error(`Invalid PORT value: ${process.env.PORT}`);
 }
 
+// Start the server and handle graceful shutdown
 const startServer = async () => {
   try {
     if (

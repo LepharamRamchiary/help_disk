@@ -46,6 +46,7 @@ const isValidFileContent = (mimeType, buffer) => {
   return !buffer.includes(0);
 };
 
+// Remove uploaded files from the filesystem, ignoring "file not found" errors
 const removeUploadedFiles = async (files = []) => {
   const results = await Promise.allSettled(
     files.map((file) => unlink(file.path)),
@@ -59,6 +60,7 @@ const removeUploadedFiles = async (files = []) => {
   }
 };
 
+// Remove files from the upload directory based on their storage keys
 const removeStorageKeys = async (keys) => {
   const files = keys.map((storageKey) => {
     if (!/^[a-f0-9]{32}\.(png|jpg|gif|webp|pdf|txt|json|xml)$/.test(storageKey)) {
@@ -71,6 +73,7 @@ const removeStorageKeys = async (keys) => {
   );
 };
 
+// Generate a unique storage key for an attachment based on its MIME type
 const makeStorageKey = (mimeType) => {
   const extension = EXTENSIONS_BY_MIME_TYPE[mimeType];
   if (!extension) {

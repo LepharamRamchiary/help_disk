@@ -37,6 +37,7 @@ app.use(
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true, limit: "20mb" }));
 
+// Rate limiting middleware to prevent abuse
 app.use(globalLimiter);
 
 app.get("/health", (req, res) => {

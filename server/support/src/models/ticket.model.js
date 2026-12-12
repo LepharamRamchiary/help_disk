@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+// Define the schema for attachments, which can be associated with tickets and messages
 const attachmentSchema = new mongoose.Schema(
   {
     id: {
@@ -46,6 +47,7 @@ const attachmentSchema = new mongoose.Schema(
   { _id: false },
 );
 
+// Define the schema for messages, which can be part of a ticket and may contain attachments
 const messageSchema = new mongoose.Schema(
   {
     authorId: {
@@ -92,6 +94,7 @@ const messageSchema = new mongoose.Schema(
   { timestamps: { createdAt: true, updatedAt: false } },
 );
 
+// Define the schema for tickets, which can have multiple messages and attachments, and are associated with a requester
 const ticketSchema = new mongoose.Schema(
   {
     ticketNumber: {
