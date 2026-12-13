@@ -49,6 +49,9 @@ services:
       support:
         condition: service_healthy
 
+  # =====================================
+  # AUTH SERVICE - Healthcheck
+  # =====================================
     healthcheck:
       test:
         [
@@ -86,6 +89,9 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
+  # =====================================
+  # HEALTHCHECKS
+  # =====================================
     healthcheck:
       test:
         [
@@ -123,6 +129,9 @@ services:
       mongo:
         condition: service_healthy
 
+  # =====================================
+  # HEALTHCHECKS
+  # =====================================
     healthcheck:
       test:
         [
@@ -150,6 +159,9 @@ services:
     volumes:
       - support_mongo_data:/data/db
 
+  # =====================================
+  # HEALTHCHECKS
+  # =====================================
     healthcheck:
       test:
         [
