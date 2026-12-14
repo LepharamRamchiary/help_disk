@@ -9,6 +9,7 @@ RUN npm install
 
 COPY . .
 
+# Expose the port that the application will run on
 EXPOSE 8002
 
 CMD ["npm", "start"]
